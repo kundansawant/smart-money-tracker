@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Expense Tracker — UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">SE</div>
+        <div>
+          <h1>Smart Expense Tracker</h1>
+        </div>
+        <div class="auth-section">
+          <div id="userInfo" class="user-info" style="display:none">
+            <div class="user-avatar"></div>
+            <div class="user-details">
+              <div class="user-name"></div>
+              <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+          </div>
+          <button id="loginBtn" class="login-btn">Login</button>
+        </div>
+      </div>
+
+      <div class="today-month-summary">
+        <div class="stat">
+          <div class="meta">Today's Expense</div>
+          <div id="todayAmount" class="value">₹0</div>
+        </div>
+        <div class="stat">
+          <div class="meta">Monthly Expense</div>
+          <div id="totalAmount" class="value">₹0</div>
+        </div>
+      </div>
+
+      <div class="add-expense">
+        <h3>Add Expense</h3>
+        <form id="expenseForm" class="form-inline">
+          <div class="field">
+            <label>Amount (₹)</label>
+            <input id="amount" type="number" placeholder="0" required min="0.01" step="0.01" />
+          </div>
+          <div class="field">
+            <label>Category</label>
+            <select id="category">
+              <option>Food</option>
+              <option>Travel</option>
+              <option>Groceries</option>
+              <option>Bills</option>
+              <option>Shopping</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date</label>
+            <input id="date" type="date" />
+          </div>
+          <div class="field" style="width:100%">
+            <label>Notes</label>
+            <input id="notes" type="text" placeholder="e.g., Lunch at Cafe GoodDay" />
+          </div>
+          <div style="width:100%" class="actions">
+            <button id="clearBtn" class="btn ghost" type="reset">Reset</button>
+            <button class="btn primary" type="submit">Add Expense</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+    
+    <main class="main-content">
+      <div class="history">
+        <h3>Expense History</h3>
+        <ul id="expenses" class="list"></ul>
+      </div>
+    </main>
+  </div>
+  
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal" style="display:none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Welcome Back</h2>
+        <button class="close-btn" data-modal="loginModal">&times;</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required />
+          <div class="error-message"></div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required />
+          <div class="error-message"></div>
+        </div>
+        <div class="field checkbox-field">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" />
+            <span class="checkmark"></span>
+            Remember me
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Login</button>
+          <button type="button" class="btn ghost" id="showSignup">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupModal" class="modal" style="display:none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create Account</h2>
+        <button class="close-btn" data-modal="signupModal">&times;</button>
+      </div>
+      <form id="signupForm" class="auth-form">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="signupName" required />
+          <div class="error-message"></div>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="signupEmail" required />
+          <div class="error-message"></div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="signupPassword" required />
+          <div class="password-strength"></div>
+          <div class="error-message"></div>
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <input type="password" id="confirmPassword" required />
+          <div class="error-message"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Sign Up</button>
+          <button type="button" class="btn ghost" id="showLogin">Already have account?</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
