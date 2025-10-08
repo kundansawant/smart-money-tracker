@@ -42,12 +42,12 @@
         <h3>Add Expense</h3>
         <form id="expenseForm" class="form-inline">
           <div class="field">
-            <label>Amount (₹)</label>
-            <input id="amount" type="number" placeholder="0" required min="0.01" step="0.01" />
+            <label for="amount">Amount (B9)</label>
+            <input id="amount" name="amount" type="number" placeholder="0" required min="0.01" step="0.01" />
           </div>
           <div class="field">
-            <label>Category</label>
-            <select id="category">
+            <label for="category">Category</label>
+            <select id="category" name="category">
               <option>Food</option>
               <option>Travel</option>
               <option>Groceries</option>
@@ -56,12 +56,12 @@
             </select>
           </div>
           <div class="field">
-            <label>Date</label>
-            <input id="date" type="date" />
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" />
           </div>
           <div class="field" style="width:100%">
-            <label>Notes</label>
-            <input id="notes" type="text" placeholder="e.g., Lunch at Cafe GoodDay" />
+            <label for="notes">Notes</label>
+            <input id="notes" name="notes" type="text" placeholder="e.g., Lunch at Cafe GoodDay" />
           </div>
           <div style="width:100%" class="actions">
             <button id="clearBtn" class="btn ghost" type="reset">Reset</button>
@@ -88,13 +88,13 @@
       </div>
       <form id="loginForm" class="auth-form">
         <div class="field">
-          <label>Email</label>
-          <input type="email" id="loginEmail" required />
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" required />
           <div class="error-message"></div>
         </div>
         <div class="field">
-          <label>Password</label>
-          <input type="password" id="loginPassword" required />
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" required />
           <div class="error-message"></div>
         </div>
         <div class="field checkbox-field">
@@ -121,24 +121,24 @@
       </div>
       <form id="signupForm" class="auth-form">
         <div class="field">
-          <label>Full Name</label>
-          <input type="text" id="signupName" required />
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" name="name" required />
           <div class="error-message"></div>
         </div>
         <div class="field">
-          <label>Email</label>
-          <input type="email" id="signupEmail" required />
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" name="email" required />
           <div class="error-message"></div>
         </div>
         <div class="field">
-          <label>Password</label>
-          <input type="password" id="signupPassword" required />
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" name="password" required />
           <div class="password-strength"></div>
           <div class="error-message"></div>
         </div>
         <div class="field">
-          <label>Confirm Password</label>
-          <input type="password" id="confirmPassword" required />
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required />
           <div class="error-message"></div>
         </div>
         <div class="form-actions">
@@ -149,6 +149,8 @@
     </div>
   </div>
 
+  <!-- Supabase UMD (provides `supabase` global) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
